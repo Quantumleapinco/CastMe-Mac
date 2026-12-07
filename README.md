@@ -9,7 +9,16 @@ This repo holds only build scripts and CI; see NOTICE (GPLv3).
 - Homebrew (the script installs `qt`)
 - Upstream docs name Xcode 15+ and Qt 6.11+ (README on master); `brew install qt` gives the current Qt 6.
 
-## Quick start
+## Install (auto-updating)
+Paste in Terminal on the Mac:
+```
+curl -fsSL https://raw.githubusercontent.com/Quantumleapinco/CastMe-Mac/main/scripts/install.sh | bash
+```
+Installs CastMe into /Applications and a LaunchAgent that checks for a new release hourly and at login
+(skips while CastMe is running). Every push to `main` builds and publishes a release via CI.
+Log: `~/Library/Application Support/CastMe/update.log`. Remove: `launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.castme.update.plist`.
+
+## Quick start (build from source instead)
 ```
 git clone https://github.com/Quantumleapinco/CastMe-Mac.git && cd CastMe-Mac
 ./scripts/build.sh
