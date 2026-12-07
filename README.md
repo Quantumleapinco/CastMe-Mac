@@ -11,7 +11,7 @@ This repo holds only build scripts and CI; see NOTICE (GPLv3).
 
 ## Quick start
 ```
-git clone <this-repo-url> CastMe-Mac && cd CastMe-Mac
+git clone https://github.com/Quantumleapinco/CastMe-Mac.git && cd CastMe-Mac
 ./scripts/build.sh
 open dist/CastMe.app
 ```
