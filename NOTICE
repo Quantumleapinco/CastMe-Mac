@@ -1,0 +1,6 @@
+CastMe-Mac contains only build scripts, patches and CI configuration.
+It contains no Moonlight source code. At build time it downloads and builds
+Moonlight Qt (https://github.com/moonlight-stream/moonlight-qt), (c) the Moonlight
+Game Streaming Project, licensed under GPLv3. The resulting binaries are GPLv3;
+corresponding source is the pinned upstream tag plus patches/ in this repo.
+"Moonlight" is a project of its respective authors; CastMe is not affiliated with them.
