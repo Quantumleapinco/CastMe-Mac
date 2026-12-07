@@ -17,6 +17,12 @@ else
   rm -f "$SUPPORT/update.sh.new"
 fi
 
+if curl -fsSL "https://raw.githubusercontent.com/$REPO/main/scripts/permissions.sh" -o "$SUPPORT/permissions.sh.new" 2>/dev/null    && head -1 "$SUPPORT/permissions.sh.new" | grep -q '^#!'; then
+  mv "$SUPPORT/permissions.sh.new" "$SUPPORT/permissions.sh"; chmod +x "$SUPPORT/permissions.sh"
+else
+  rm -f "$SUPPORT/permissions.sh.new"
+fi
+
 JSON="$(curl -fsSL -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$REPO/releases/latest")" || { log "no network / API error"; exit 0; }
 TAG="$(printf '%s' "$JSON" | grep -m1 '"tag_name"' | sed -E 's/.*"tag_name": *"v?([^"]+)".*/\1/')"
 URL="$(printf '%s' "$JSON" | grep '"browser_download_url"' | grep -m1 '\.zip"' | sed -E 's/.*"(https[^"]+)".*/\1/')"

@@ -18,6 +18,11 @@ Installs CastMe into /Applications and a LaunchAgent that checks for a new relea
 (skips while CastMe is running). Every push to `main` builds and publishes a release via CI.
 Log: `~/Library/Application Support/CastMe/update.log`. Remove: `launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.castme.update.plist`.
 
+## Keyboard and mouse permissions
+macOS requires Accessibility and Input Monitoring for CastMe. Open **CastMe Permissions** (installed next to CastMe in
+/Applications) or run `bash scripts/permissions.sh`; it opens each pane in turn. macOS does not let any program grant
+these automatically.
+
 ## Quick start (build from source instead)
 ```
 git clone https://github.com/Quantumleapinco/CastMe-Mac.git && cd CastMe-Mac

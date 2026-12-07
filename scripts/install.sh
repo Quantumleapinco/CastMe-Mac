@@ -10,6 +10,10 @@ mkdir -p "$SUPPORT" "$HOME/Library/LaunchAgents"
 curl -fsSL "https://raw.githubusercontent.com/$REPO/main/scripts/update.sh" -o "$SUPPORT/update.sh"
 chmod +x "$SUPPORT/update.sh"
 "$SUPPORT/update.sh"
+# "CastMe Permissions" helper app: one click opens the macOS panes CastMe needs
+HELPER="/Applications/CastMe Permissions.app"
+rm -rf "$HELPER"
+osacompile -o "$HELPER" -e "do shell script \"/bin/bash '$SUPPORT/permissions.sh' >/dev/null 2>&1 &\"" 2>/dev/null || true
 cat > "$AGENT" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -24,6 +28,7 @@ launchctl bootout "gui/$(id -u)" "$AGENT" 2>/dev/null || true
 launchctl bootstrap "gui/$(id -u)" "$AGENT"
 if [ -d /Applications/CastMe.app ]; then
   echo "CastMe installed. Auto-update on. Opening..."; open /Applications/CastMe.app
+  echo "Keyboard/mouse: open \"CastMe Permissions\" in Applications and follow the steps."
 else
   echo "Install failed. See $SUPPORT/update.log (a release may not exist yet)."; exit 1
 fi
