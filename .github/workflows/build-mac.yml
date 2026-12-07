@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Version
         run: echo "0.1.${{ github.run_number }}" > VERSION
-      - run: ./scripts/build.sh
+      - run: bash scripts/build.sh
       - uses: actions/upload-artifact@v4
         with:
           name: CastMe-mac-arm64
